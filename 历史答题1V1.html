@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>近代风云 · 历史对决</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<div id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="home-wrap">
+      <div class="home-emblem">史</div>
+      <h1 class="home-title">近代风云</h1>
+      <div class="home-subtitle">历 史 对 决</div>
+      <div class="home-divider"><span>◆</span></div>
+      <p class="home-desc">统编版（2024）八年级上册 · 全册同步挑战<br>双人同屏对战 · 比正确率，也比手速</p>
+      <div class="home-badge">当前开放：第一至第七单元（第1-21课）</div>
+      <div class="home-buttons">
+        <button class="btn btn-primary btn-lg" id="btn-start">开始对决</button>
+        <button class="btn btn-ghost" id="btn-bank">题库管理</button>
+      </div>
+      <div class="home-footer">以史为鉴 · 温故知新</div>
+    </div>
+  </section>
+
+  <!-- ============ 设置页 ============ -->
+  <section id="screen-setup" class="screen">
+    <div class="setup-wrap">
+      <div class="screen-header">
+        <h2>战前准备</h2>
+        <p>选择角色（4选1），圈定考察课文</p>
+      </div>
+
+      <div class="setup-columns">
+        <div class="setup-player" id="setup-p1">
+          <div class="player-label p1-label">玩家一 · 左侧</div>
+          <div class="char-grid" id="char-grid-p1"></div>
+          <div class="selected-char" id="selected-char-p1">尚未选择</div>
+        </div>
+
+        <div class="setup-center">
+          <div class="player-label center-label">考察范围（第1-21课）</div>
+          <div class="lesson-toolbar">
+            <button class="btn btn-mini" id="btn-select-all">全选21课</button>
+            <button class="btn btn-mini" id="btn-clear-all">清空</button>
+          </div>
+          <div class="unit-select" id="unit-select"></div>
+          <div class="lesson-count">已选 <strong id="lesson-count">0</strong> 课 · 将从中随机抽取10题</div>
+          <div class="locked-note">其他单元题目待补充后开放</div>
+        </div>
+
+        <div class="setup-player" id="setup-p2">
+          <div class="player-label p2-label">玩家二 · 右侧</div>
+          <div class="char-grid" id="char-grid-p2"></div>
+          <div class="selected-char" id="selected-char-p2">尚未选择</div>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <button class="btn btn-ghost" id="btn-setup-back">返回</button>
+        <button class="btn btn-primary btn-lg" id="btn-setup-next">进入战前须知</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 赛前提醒 ============ -->
+  <section id="screen-reminder" class="screen">
+    <div class="reminder-wrap">
+      <div class="reminder-seal">慎</div>
+      <h2 class="reminder-title">战前须知</h2>
+      <div class="reminder-card">
+        <div class="reminder-key">正确率优先</div>
+        <p class="reminder-lead">本题库以<b>正确率</b>为核心考察目标，速度为辅助。</p>
+        <ul class="reminder-list">
+          <li><span class="rem-num">01</span> 每组 <b>10 题</b>，双方题目相同，但<b>出场顺序不同</b>。</li>
+          <li><span class="rem-num">02</span> 相似题目在双方出场时间上<b>刻意错开</b>，避免互相看到。</li>
+          <li><span class="rem-num">03</span> <b>答对</b>发起进攻，<b>答错</b>自身受击，稳准比抢快更重要。</li>
+          <li><span class="rem-num">04</span> 最终胜负以<b>正确率</b>为第一标准，相同则比速度。</li>
+          <li><span class="rem-num">05</span> 结束后生成<b>双方错题解析与做题建议</b>。</li>
+        </ul>
+        <div class="reminder-quote">「欲速则不达，见小利则大事不成。」</div>
+      </div>
+      <div class="reminder-actions">
+        <button class="btn btn-ghost" id="btn-reminder-back">返回调整</button>
+        <button class="btn btn-primary btn-lg" id="btn-battle-start">我已明白 · 开始对决</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 对战页（PK区放大，题目区缩小） ============ -->
+  <section id="screen-battle" class="screen">
+    <div class="battle-wrap">
+
+      <!-- 上方：人物PK大舞台 -->
+      <div class="battle-stage">
+        <div class="stage-fighter stage-p1" id="stage-p1">
+          <div class="stage-avatar" id="stage-avatar-p1"></div>
+          <div class="stage-info">
+            <div class="stage-name" id="stage-name-p1">玩家一</div>
+            <div class="hp-bar hp-bar-lg"><div class="hp-fill" id="hp-fill-p1"></div><span class="hp-text" id="hp-text-p1">100</span></div>
+            <div class="stage-stat" id="stat-p1">正确 0 / 0</div>
+          </div>
+        </div>
+
+        <div class="stage-center">
+          <div class="round-label" id="round-label">第 1 / 10 题</div>
+          <div class="vs-mark">VS</div>
+          <div class="timer-label">用时 <span id="battle-timer">0.0</span>s</div>
+        </div>
+
+        <div class="stage-fighter stage-p2" id="stage-p2">
+          <div class="stage-info">
+            <div class="stage-name" id="stage-name-p2">玩家二</div>
+            <div class="hp-bar hp-bar-lg"><div class="hp-fill" id="hp-fill-p2"></div><span class="hp-text" id="hp-text-p2">100</span></div>
+            <div class="stage-stat" id="stat-p2">正确 0 / 0</div>
+          </div>
+          <div class="stage-avatar" id="stage-avatar-p2"></div>
+        </div>
+      </div>
+
+      <!-- 下方：紧凑题目区 -->
+      <div class="battle-arena">
+        <div class="question-panel" id="panel-p1">
+          <div class="panel-badge p1-badge">玩家一</div>
+          <div class="question-body" id="qbody-p1"></div>
+        </div>
+        <div class="arena-divider"><div class="divider-line"></div><div class="divider-mark">⚔</div><div class="divider-line"></div></div>
+        <div class="question-panel" id="panel-p2">
+          <div class="panel-badge p2-badge">玩家二</div>
+          <div class="question-body" id="qbody-p2"></div>
+        </div>
+      </div>
+
+      <div class="fx-layer" id="fx-layer"></div>
+      <div class="damage-float" id="damage-float"></div>
+    </div>
+  </section>
+
+  <!-- ============ 结算页 ============ -->
+  <section id="screen-result" class="screen">
+    <div class="result-wrap">
+      <!-- 胜利横幅 -->
+      <div class="victory-banner" id="victory-banner">
+        <div class="victory-rays"></div>
+        <div class="victory-confetti" id="victory-confetti"></div>
+        <div class="victory-crown">♛</div>
+        <h2 class="victory-title" id="result-title">对决结束</h2>
+        <p class="victory-subtitle" id="result-subtitle"></p>
+      </div>
+
+      <!-- 左右分栏：双方成果与错题解析 -->
+      <div class="result-columns">
+        <div class="result-side" id="result-side-p1">
+          <div class="side-head">
+            <div class="side-avatar" id="side-avatar-p1"></div>
+            <div class="side-meta">
+              <div class="side-name" id="side-name-p1">玩家一</div>
+              <div class="side-accuracy" id="side-acc-p1">0%</div>
+              <div class="side-detail" id="side-detail-p1"></div>
+            </div>
+            <div class="side-crown" id="side-crown-p1">👑</div>
+          </div>
+          <div class="result-content" id="result-content-p1"></div>
+        </div>
+
+        <div class="result-side" id="result-side-p2">
+          <div class="side-head">
+            <div class="side-meta">
+              <div class="side-name" id="side-name-p2">玩家二</div>
+              <div class="side-accuracy" id="side-acc-p2">0%</div>
+              <div class="side-detail" id="side-detail-p2"></div>
+            </div>
+            <div class="side-avatar" id="side-avatar-p2"></div>
+            <div class="side-crown" id="side-crown-p2">👑</div>
+          </div>
+          <div class="result-content" id="result-content-p2"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary btn-lg" id="btn-again">再来一局</button>
+        <button class="btn btn-ghost" id="btn-result-home">返回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 题库管理 ============ -->
+  <section id="screen-bank" class="screen">
+    <div class="bank-wrap">
+      <div class="screen-header">
+        <h2>题库管理</h2>
+        <p>当前题库来自「2026年12月3日/4日/7日/10日初中历史作业」及广东各地期中试卷，覆盖全册第1-21课，共1844题，可导入JSON持续更新</p>
+      </div>
+      <div class="bank-stats" id="bank-stats"></div>
+      <div class="bank-actions">
+        <button class="btn btn-mini" id="btn-export">导出当前题库 JSON</button>
+        <button class="btn btn-mini" id="btn-import-toggle">导入题库 JSON</button>
+        <button class="btn btn-mini" id="btn-reset-bank">恢复默认题库</button>
+      </div>
+      <div class="import-area hidden" id="import-area">
+        <textarea id="import-text" placeholder="粘贴题库 JSON 数组，格式与 questions.js 中 QUESTION_BANK 一致"></textarea>
+        <div class="import-actions">
+          <button class="btn btn-mini" id="btn-import-confirm">确认导入</button>
+          <button class="btn btn-mini" id="btn-import-cancel">取消</button>
+        </div>
+        <div class="import-msg" id="import-msg"></div>
+      </div>
+      <div class="bank-help">
+        <h3>更新说明</h3>
+        <p>1. 当前开放第一至第七单元（第1-21课），题目来自真实作业文档，已全局去重并逐题核对答案。</p>
+        <p>2. 新增其他单元题目后，在 <code>questions.js</code> 中把对应课次 <code>unlocked</code> 改为 <code>true</code> 并加入 <code>UNLOCKED_LESSONS</code> 即可解锁。</p>
+        <p>3. 复合题按"归入最后学习的那一课"分类（13&lt;14&lt;15）。</p>
+        <p>4. 可在页面导入 JSON 题库存到浏览器本地，刷新后仍有效。</p>
+      </div>
+      <div class="bank-footer">
+        <button class="btn btn-ghost" id="btn-bank-back">返回首页</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 题库管理密码验证 -->
+<div class="lock-overlay hidden" id="bank-lock">
+  <div class="lock-card">
+    <div class="lock-seal">密</div>
+    <h3>题库管理 · 身份验证</h3>
+    <p>此区域仅供教师维护题库<br>请输入管理密码后进入</p>
+    <input type="password" id="bank-pwd-input" placeholder="请输入管理密码" autocomplete="off" maxlength="32">
+    <div class="lock-msg" id="bank-pwd-msg"></div>
+    <div class="lock-actions">
+      <button class="btn btn-primary btn-mini" id="bank-pwd-ok">确 认</button>
+      <button class="btn btn-ghost btn-mini" id="bank-pwd-cancel">取 消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 低正确率冻结（保留上一版全屏画面：中间冻结 + 两侧按钮/错题分析） -->
+<div class="freeze-overlay hidden" id="freeze-overlay">
+  <div class="freeze-stage" id="freeze-stage">
+    <div class="freeze-side" id="freeze-side-p1">
+      <button type="button" class="freeze-side-btn" id="freeze-btn-left">开始沉淀</button>
+      <div class="freeze-side-content hidden" id="freeze-side-content-p1">
+        <div class="freeze-side-head" id="freeze-side-head-p1"></div>
+        <div class="freeze-side-body result-content" id="freeze-side-body-p1"></div>
+      </div>
+    </div>
+    <div class="freeze-center">
+      <div class="freeze-emblem">戒</div>
+      <div class="freeze-title">成绩未达标 · 对决冻结</div>
+      <div class="freeze-quote" id="freeze-quote">菜就多练，错就沉淀</div>
+      <div class="freeze-desc">冷静两分钟后恢复 · 期间可复盘错题</div>
+      <div class="freeze-timer">剩余 <span id="freeze-remain">02:00</span></div>
+      <div class="freeze-bar"><div class="freeze-bar-fill" id="freeze-bar-fill"></div></div>
+    </div>
+    <div class="freeze-side" id="freeze-side-p2">
+      <button type="button" class="freeze-side-btn" id="freeze-btn-right">开始沉淀</button>
+      <div class="freeze-side-content hidden" id="freeze-side-content-p2">
+        <div class="freeze-side-head" id="freeze-side-head-p2"></div>
+        <div class="freeze-side-body result-content" id="freeze-side-body-p2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
